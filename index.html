@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Török Mihály – Matematika, Elektronikai Technikus és Informatika | torokmihaly.hu</title>
+    <style>
+        /* ==========================================================================
+           1. ALAPBEÁLLÍTÁSOK ÉS ÚJ SZÍNPALETTA (torokmihaly.hu)
+           - Sötétkék:      #09264D
+           - Világoskék:    #078CCB
+           - Halványkék:    #E7F4FC
+           - Világosszürke: #F5F7FA
+           - Fehér:         #FFFFFF
+           ========================================================================== */
+        :root {
+            --navy: #09264D;
+            --navy-hover: #0d3263;
+            --blue: #078CCB;
+            --blue-hover: #0574a8;
+            --blue-soft: #E7F4FC;
+            --blue-border: #bfe3f7;
+            --bg-gray: #F5F7FA;
+            --white: #FFFFFF;
+            --text-main: #09264D;
+            --text-body: #2c4360;
+            --text-muted: #5a6f8a;
+            --border-subtle: #d6e4f0;
+            --green: #0f7648;
+            --green-soft: #ebf9f1;
+            --green-border: #a7e4c2;
+            --red: #b42318;
+            --red-soft: #fef3f2;
+            --red-border: #fecdca;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 2px 6px rgba(9, 38, 77, 0.05);
+            --shadow-md: 0 10px 24px -6px rgba(9, 38, 77, 0.09);
+            --shadow-lg: 0 20px 36px -12px rgba(9, 38, 77, 0.14);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-gray);
+            color: var(--text-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 78px 0;
+            background-color: var(--bg-gray);
+        }
+
+        .section-white {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* ==========================================================================
+           2. TIPÓGRÁFIA ÉS BADGE ELEMEK
+           ========================================================================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            background-color: var(--blue-soft);
+            color: var(--navy);
+            border: 1px solid var(--blue-border);
+        }
+
+        .badge svg {
+            color: var(--blue);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 44px;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+            margin: 12px 0 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.04rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           3. GOMBOK
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.94rem;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--navy);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(9, 38, 77, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--blue);
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background-color: var(--blue);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(7, 140, 203, 0.24);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--navy);
+            border-color: var(--border-subtle);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--blue-soft);
+            border-color: var(--blue);
+            color: var(--navy);
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 0.83rem;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ==========================================================================
+           4. FEJLÉC, NAVIGÁCIÓ ÉS πM LOGÓ
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-img {
+            max-width: 58px;
+            max-height: 44px;
+            width: auto;
+            height: auto;
+            display: block;
+        }
+
+        .brand-name {
+            display: block;
+            font-weight: 800;
+            font-size: 1.06rem;
+            color: var(--navy);
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: color 0.15s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .email-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--navy);
+            transition: all 0.15s;
+        }
+
+        .email-pill svg {
+            color: var(--blue);
+        }
+
+        .email-pill:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 20px 22px;
+            border-top: 1px solid var(--border-subtle);
+            background-color: var(--white);
+        }
+
+        .mobile-menu a {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        @media (max-width: 1020px) {
+            .nav-links, .nav-actions .email-pill {
+                display: none;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+        }
+
+        /* ==========================================================================
+           5. HERO SZEKCIÓ
+           ========================================================================== */
+        .hero {
+            padding: 72px 0 82px;
+            background: radial-gradient(circle at 86% 18%, rgba(7, 140, 203, 0.12), transparent 45%),
+                        radial-gradient(circle at 8% 85%, rgba(9, 38, 77, 0.06), transparent 42%),
+                        var(--bg-gray);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.05rem, 4vw, 3.05rem);
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.14;
+            margin: 16px 0 18px;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-title span {
+            color: var(--blue);
+        }
+
+        .hero-desc {
+            font-size: 1.07rem;
+            color: var(--text-body);
+            margin-bottom: 28px;
+            max-width: 600px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .hero-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-size: 0.94rem;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .highlight-item span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Hero példakártya */
+        .hero-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--bg-gray);
+            gap: 10px;
+        }
+
+        .hero-card-title {
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: var(--navy);
+        }
+
+        .math-step-box {
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .math-step-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--blue);
+            margin-bottom: 6px;
+        }
+
+        .math-formula {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--navy);
+            background-color: var(--white);
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            margin-top: 8px;
+        }
+
+        .dialogue-bubble {
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 0.89rem;
+            color: var(--navy);
+        }
+
+        .dialogue-bubble strong {
+            color: var(--blue);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           6. RÓLAM ÉS MÓDSZERTAN
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .credentials-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .credential-card {
+            display: flex;
+            gap: 16px;
+            padding: 18px;
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+
+        .credential-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background-color: var(--blue-soft);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--blue-border);
+        }
+
+        .credential-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .credential-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .method-box {
+            background-color: var(--navy);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 34px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .method-box h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .method-box > p {
+            color: #d7e6f5;
+            font-size: 0.96rem;
+            margin-bottom: 22px;
+        }
+
+        .method-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .method-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--blue);
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .method-step strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+            color: var(--white);
+        }
+
+        .method-step span {
+            font-size: 0.85rem;
+            color: #d7e6f5;
+        }
+
+        @media (max-width: 860px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           7. TANTÁRGYAK ÉS KATEGÓRIASZŰRŐ
+           ========================================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 34px;
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-subtle);
+            background-color: var(--white);
+            color: var(--navy);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn svg {
+            flex-shrink: 0;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue);
+            background-color: var(--blue-soft);
+        }
+
+        .filter-btn.active {
+            background-color: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .filter-btn.active .logo-part-navy {
+            fill: var(--white);
+            stroke: var(--white);
+        }
+
+        .filter-btn.active .logo-part-circuit-bg {
+            fill: var(--blue);
+        }
+
+        .quiz-tab-btn.active .logo-part-navy {
+            fill: var(--white);
+            stroke: var(--white);
+        }
+
+        .quiz-tab-btn.active .logo-part-circuit-bg {
+            fill: var(--white);
+        }
+
+        .quiz-tab-btn.active .logo-part-circuit-line {
+            stroke: var(--blue);
+        }
+
+        .quiz-tab-btn.active .logo-part-circuit-node {
+            fill: var(--white);
+            stroke: var(--blue);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue);
+            background-color: var(--blue-soft);
+        }
+
+        .filter-btn.active {
+            background-color: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .subject-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--blue-border);
+        }
+
+        .subject-card.hidden {
+            display: none;
+        }
+
+        .subject-card.card-elec {
+            border-top: 3px solid var(--blue);
+        }
+
+        .subject-card.card-info-subtle {
+            border: 1.5px dashed var(--blue-border);
+            background-color: var(--white);
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background-color: var(--blue-soft);
+            color: var(--navy);
+            border: 1px solid var(--blue-border);
+        }
+
+        .card-tag.tag-accent {
+            color: var(--blue);
+        }
+
+        .subject-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .subject-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .topic-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-top: 12px;
+            border-top: 1px solid var(--bg-gray);
+        }
+
+        .topic-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-body);
+        }
+
+        .topic-list li svg {
+            color: var(--blue);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .info-roadmap-banner {
+            margin-top: 34px;
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            border-left: 4px solid var(--blue);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .info-roadmap-text {
+            max-width: 760px;
+        }
+
+        .info-roadmap-text h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-roadmap-text p {
+            font-size: 0.89rem;
+            color: var(--text-body);
+        }
+
+        /* ==========================================================================
+           8. SZAKTERÜLET SZERINT SZÉTVÁLASZTOTT INTERAKTÍV KVÍZ
+           ========================================================================== */
+        .quiz-container {
+            max-width: 860px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background-color: var(--bg-gray);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 26px;
+        }
+
+        .quiz-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 14px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            background-color: transparent;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-tab-btn:hover {
+            background-color: var(--blue-soft);
+            color: var(--navy);
+        }
+
+        .quiz-tab-btn.active {
+            background-color: var(--blue);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-tab-btn .tab-score-pill {
+            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background-color: rgba(9, 38, 77, 0.1);
+            color: var(--navy);
+        }
+
+        .quiz-tab-btn.active .tab-score-pill {
+            background-color: rgba(255, 255, 255, 0.24);
+            color: var(--white);
+        }
+
+        .quiz-panel {
+            display: none;
+        }
+
+        .quiz-panel.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-question-block {
+            padding: 20px;
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+        }
+
+        .quiz-q-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--navy);
+            line-height: 1.45;
+        }
+
+        .quiz-q-title code {
+            font-family: var(--font-mono);
+            background-color: var(--white);
+            border: 1px solid var(--border-subtle);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            background-color: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: all 0.15s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--blue);
+            background-color: var(--blue-soft);
+            color: var(--navy);
+        }
+
+        .quiz-option input[type="radio"] {
+            accent-color: var(--blue);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .quiz-feedback {
+            display: none;
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.87rem;
+            font-weight: 500;
+        }
+
+        .quiz-feedback.correct {
+            display: block;
+            background-color: var(--green-soft);
+            border: 1px solid var(--green-border);
+            color: var(--green);
+        }
+
+        .quiz-feedback.incorrect {
+            display: block;
+            background-color: var(--red-soft);
+            border: 1px solid var(--red-border);
+            color: var(--red);
+        }
+
+        .quiz-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .quiz-summary {
+            display: none;
+            margin-top: 18px;
+            padding: 15px 18px;
+            border-radius: var(--radius-md);
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            color: var(--navy);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .quiz-container {
+                padding: 20px;
+            }
+            .quiz-tabs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           9. ÓRATÍPUSOK ÉS DÍJAK
+           ========================================================================== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .price-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--blue);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .featured-ribbon {
+            position: absolute;
+            top: -13px;
+            right: 20px;
+            background-color: var(--blue);
+            color: var(--white);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 10px 0 4px;
+        }
+
+        .price-unit {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* ==========================================================================
+           10. KAPCSOLAT ÉS JELENTKEZÉSI ŰRLAP
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-box {
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background-color: var(--blue-soft);
+            color: var(--blue);
+            border: 1px solid var(--blue-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .contact-value {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--navy);
+            word-break: break-word;
+        }
+
+        a.contact-value:hover {
+            color: var(--blue);
+        }
+
+        .form-card {
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--white);
+            color: var(--navy);
+            font-size: 0.92rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(7, 140, 203, 0.16);
+        }
+
+        .mailto-result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            border-radius: var(--radius-md);
+        }
+
+        .mailto-result-box.visible {
+            display: block;
+        }
+
+        .mailto-result-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .mailto-preview-text {
+            width: 100%;
+            min-height: 130px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--white);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--navy);
+            margin: 10px 0 14px;
+            resize: vertical;
+        }
+
+        .mailto-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 860px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           11. LÁBLÉC ÉS TOAST ÉRTESÍTÉS
+           ========================================================================== */
+        .footer {
+            background-color: var(--navy);
+            color: #c9d9eb;
+            padding: 46px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-logo-box {
+            background-color: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--blue);
+            font-size: 0.9rem;
+            max-width: 360px;
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.28s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. FEJLÉC (Beépített πM logó + kikommentezett logo.png csereopció)
+    ====================================================================== -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#kezdolap" class="brand" aria-label="Török Mihály – Főoldal">
+                <div class="brand-logo-wrap">
+                    <!--
+                        SAJÁT KÉPFÁJL HASZNÁLATA (pl. a GitHub tárolóban):
+                        Töltsd fel a képedet `logo.jpg` néven az `index.html` mellé,
+                        kommenteld ki az alábbi <svg>...</svg> blokkot, és vedd ki a kommentet erről a sorról:
+                        <img src="logo.jpg" alt="Török Mihály – πM logó" class="brand-logo-img">
+                    -->
+                    <svg viewBox="0 0 210 130" width="60" height="38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Török Mihály – πM logó">
+                        <!-- Stilziált ívelt π (#09264D), jobb szára beleolvad az M bal szárába -->
+                        <path d="M10 49 C22 23, 50 18, 86 19 L146 19 C139 32, 128 36, 114 36 L98 36 L88 86 C86 98, 94 103, 108 93 C111 90, 114 86, 115 80 L115 44 L132 61 L132 95 C132 103, 126 108, 118 112 C96 123, 69 116, 72 87 L80 36 L55 36 L44 91 C41 106, 26 116, 14 108 C22 98, 27 86, 30 68 L36 36 C25 36, 17 42, 10 49 Z" fill="#09264D"/>
+                        <!-- M betű fő teste (#09264D) -->
+                        <path d="M115 42 L149 77 L174 52 L174 103 C174 108, 168 112, 159 112 L159 83 L149 94 L115 59 Z" fill="#09264D"/>
+                        <!-- Átlós világoskék áramköri sáv (#078CCB) az M jobb felső szárában -->
+                        <polygon points="132,48 161,19 194,19 144,69" fill="#078CCB"/>
+                        <path d="M144 52 L158 38 L168 38 L178 28" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="144" cy="52" r="4.5" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                        <circle cx="178" cy="28" r="4.5" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                        <!-- < > kódjelek az M V-kivágása alatt (#09264D) -->
+                        <path d="M140 97 L130 105 L140 113" fill="none" stroke="#09264D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M156 97 L166 105 L156 113" fill="none" stroke="#09264D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-name">Török Mihály</span>
+                    <span class="brand-sub">Matematika · Informatika · Elektronika</span>
+                </div>
+            </a>
+
+            <nav aria-label="Főmenü">
+                <ul class="nav-links">
+                    <li><a href="#rolam">Rólam</a></li>
+                    <li><a href="#tantargyak">Tantárgyak</a></li>
+                    <li><a href="#kviz">Kvíz</a></li>
+                    <li><a href="#arak">Óradíjak</a></li>
+                    <li><a href="#kapcsolat">Kapcsolat</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="mailto:torokmihaly@aol.com" class="email-pill" title="Közvetlen levélküldés">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>torokmihaly@aol.com</span>
+                </a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyEmailAddress()">Másolás</button>
+                <a href="#kapcsolat" class="btn btn-primary btn-sm">Jelentkezés</a>
+                <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Menü megnyitása">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#rolam" onclick="closeMobileMenu()">Rólam & Módszerem</a>
+            <a href="#tantargyak" onclick="closeMobileMenu()">Tantárgyak</a>
+            <a href="#kviz" onclick="closeMobileMenu()">Szakterületi kvíz</a>
+            <a href="#arak" onclick="closeMobileMenu()">Óradíjak</a>
+            <a href="#kapcsolat" onclick="closeMobileMenu()">Kapcsolat</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border-subtle);">
+                <a href="mailto:torokmihaly@aol.com" class="btn btn-outline btn-sm">torokmihaly@aol.com</a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyEmailAddress()">E-mail másolása</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SZEKCIÓ
+    ====================================================================== -->
+    <section id="kezdolap" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    Matematikus · Matematikatanár MSc · Elektronikai technikus
+                </div>
+
+                <h1 class="hero-title">
+                    Érthető <span>matematika</span> és <span>elektronikai technikusi</span> felkészítés.
+                </h1>
+
+                <p class="hero-desc">
+                    <strong>20 éves korrepetálási tapasztalattal</strong> segítek a középiskolai, technikumi és érettségi matematika biztos elsajátításában, az egyetemi alapozásban, valamint az <strong>elektronikai technikusi szakmai vizsgára</strong> való felkészülésben. Az órákat <strong>elsődlegesen online, Microsoft Teams-en keresztül</strong> tartom.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#kapcsolat" class="btn btn-primary">Időpont egyeztetése (Teams)</a>
+                    <a href="#kviz" class="btn btn-outline">Kvízek kipróbálása</a>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="highlight-item">
+                        <strong>20 év tapasztalat</strong>
+                        <span>Több száz felkészített diák</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Online: Microsoft Teams</strong>
+                        <span>Elsődleges, országosan elérhető forma</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Elektronikai technikus</strong>
+                        <span>Szakmai vizsga és áramkörtan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <span class="hero-card-title">Hogyan dolgozunk egy órán?</span>
+                    <span class="badge">torokmihaly.hu</span>
+                </div>
+
+                <div class="math-step-box">
+                    <div class="math-step-label">1. Kiindulási feladat (Függvényvizsgálat)</div>
+                    <p style="font-size: 0.9rem; color: var(--text-body);">
+                        Határozzuk meg az alábbi másodfokú függvény szélsőértékét teljes négyzetté alakítással!
+                    </p>
+                    <div class="math-formula">
+                        f(x) = x² - 6x + 11 = (x - 3)² + 2
+                    </div>
+                </div>
+
+                <div class="dialogue-bubble">
+                    <strong>Párbeszéd-alapú rávezetés:</strong>
+                    „Nem képletet magolunk be: megnézzük, mi a legkisebb érték, amit az (x − 3)² felvehet. Mivel egy valós szám négyzete soha nem negatív, a minimum pontosan x = 3 helyen van, értéke pedig 2.”
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. RÓLAM ÉS OKTATÁSI SZEMLÉLET
+    ====================================================================== -->
+    <section id="rolam" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Szakmai háttér és módszertan</span>
+                <h2 class="section-title">Szilárd matematikai alapok, türelmes és logikus magyarázat</h2>
+                <p class="section-subtitle">
+                    A matematika sokszor nem azért nehéz, mert bonyolult, hanem mert egy korábbi láncszem hiányzik. Ezt keressük meg és tesszük helyre közösen.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div>
+                    <h3 style="font-size: 1.32rem; font-weight: 800; color: var(--navy); margin-bottom: 10px;">
+                        Végzettség és szakmai út
+                    </h3>
+                    <p style="color: var(--text-body); font-size: 0.95rem;">
+                        <strong>Török Mihály</strong> vagyok. Matematikusként, okleveles matematikatanárként és elektronikai technikusként <strong>20 éves korrepetálási tapasztalattal</strong> segítem a diákokat az alapok megszilárdításától a sikeres érettségiig és szakmai vizsgákig. Ez idő alatt több száz különböző szintű és tanulási stílusú tanulóval dolgoztam együtt, így pontosan látom, hol szokott elakadni a megértés, és hogyan lehet egy-egy nehezebb témakört érthetően, lépésről lépésre felépíteni. Folyamatban lévő informatika tanári tanulmányaim révén a logikus, algoritmikus szemléletet a programozás alapjaiban is alkalmazom.
+                    </p>
+
+                    <div class="credentials-list">
+                        <div class="credential-card">
+                            <div class="credential-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                            </div>
+                            <div>
+                                <h4>Matematikus</h4>
+                                <p>Mély elméleti és problémamegoldó háttér az analízis, algebra, kombinatorika és valószínűségszámítás területén.</p>
+                            </div>
+                        </div>
+
+                        <div class="credential-card">
+                            <div class="credential-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            </div>
+                            <div>
+                                <h4>Okleveles matematikatanár MSc</h4>
+                                <p>Szakmódszertani felkészültség a középiskolai, technikumi és érettségi tananyag érthető átadásához.</p>
+                            </div>
+                        </div>
+
+                        <div class="credential-card">
+                            <div class="credential-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                            </div>
+                            <div>
+                                <h4>Elektronikai technikus</h4>
+                                <p>Gyakorlati és elméleti felkészítés a technikusi szakmai vizsga áramköri számolásaira, félvezetőire, méréstechnikájára.</p>
+                            </div>
+                        </div>
+
+                        <div class="credential-card">
+                            <div class="credential-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div>
+                                <h4>Folyamatban lévő informatika tanári tanulmányok</h4>
+                                <p>Kiegészítő támogatás algoritmikus gondolkodás és C programozási alapok témakörben, bővülő kínálattal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method-box">
+                    <h3>Párbeszéd-alapú oktatási szemlélet</h3>
+                    <p>
+                        Az óráimon nincs frontális, egyirányú előadás. Kérdésekkel vezetlek rá a következő lépésre, így a tanulás aktív marad, és a dolgozatban vagy vizsgán is önállóan el tudsz indulni.
+                    </p>
+
+                    <div class="method-steps">
+                        <div class="method-step">
+                            <div class="step-num">1</div>
+                            <div>
+                                <strong>Pontos helyzetfelmérés</strong>
+                                <span>Az első alkalommal átnézzük a jelenlegi tananyagot, a korábbi dolgozatokat és a kitűzött célt.</span>
+                            </div>
+                        </div>
+
+                        <div class="method-step">
+                            <div class="step-num">2</div>
+                            <div>
+                                <strong>Lépésről lépésre építkezés</strong>
+                                <span>Minden új fogalmat konkrét példákon keresztül vezetünk be, elkerülve a mechanikus képletmagolást.</span>
+                            </div>
+                        </div>
+
+                        <div class="method-step">
+                            <div class="step-num">3</div>
+                            <div>
+                                <strong>Önálló megoldási rutin</strong>
+                                <span>Fokozatosan növeljük a feladatok nehézségét, hogy vizsgahelyzetben is magabiztos maradj.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TANTÁRGYAK ÉS KATEGÓRIASZŰRŐ
+    ====================================================================== -->
+    <section id="tantargyak" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Témakörök és felkészítés</span>
+                <h2 class="section-title">Miben tudok segíteni?</h2>
+                <p class="section-subtitle">
+                    Fő szakterületem a <strong>matematika</strong> és az <strong>elektronikai technikusi vizsgafelkészítés</strong>, emellett kiegészítő jelleggel algoritmikus és C programozási alapokkal is foglalkozom.
+                </p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Tantárgy szűrő">
+                <button type="button" class="filter-btn active" data-filter="all">Összes</button>
+                <button type="button" class="filter-btn" data-filter="matematika">
+                    <!-- A logóból kiemelt ívelt π szimbólum -->
+                    <svg width="18" height="15" viewBox="0 0 110 95" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path class="logo-part-navy" d="M6 34 C18 10, 44 6, 76 7 L106 7 C100 18, 91 21, 79 21 L72 62 C70 74, 77 79, 89 70 L86 83 C68 95, 51 87, 54 64 L61 21 L42 21 L32 69 C29 82, 16 90, 6 83 C13 74, 17 64, 20 49 L25 21 C16 21, 10 26, 6 34 Z" fill="#09264D"/>
+                    </svg>
+                    <span>Matematika</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="elektronika">
+                    <!-- A logóból kiemelt átlós világoskék áramköri elem két csomóponttal -->
+                    <svg width="20" height="15" viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <polygon class="logo-part-circuit-bg" points="2,38 38,2 68,2 20,50" fill="#078CCB"/>
+                        <path class="logo-part-circuit-line" d="M16 35 L29 22 L40 22 L49 13" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle class="logo-part-circuit-node" cx="16" cy="35" r="4.6" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                        <circle class="logo-part-circuit-node" cx="49" cy="13" r="4.6" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                    </svg>
+                    <span>Elektronikai technikus</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="informatika">
+                    <!-- A logóból kiemelt < > kódjelek -->
+                    <svg width="18" height="14" viewBox="0 0 48 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path class="logo-part-navy" d="M17 5 L6 14 L17 23" fill="none" stroke="#09264D" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="logo-part-navy" d="M31 5 L42 14 L31 23" fill="none" stroke="#09264D" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Informatika (alapok)</span>
+                </button>
+            </div>
+
+            <div class="cards-grid" id="subjects-grid">
+                <article class="subject-card" data-category="matematika">
+                    <div>
+                        <span class="card-tag">Matematika · 9–12. évfolyam</span>
+                        <h3>Középiskolai és technikumi matematika</h3>
+                        <p>Folyamatos tanév közbeni korrepetálás, felzárkóztatás és témazárókra való célzott felkészülés.</p>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Algebrai átalakítások, egyenletek, egyenlőtlenségek</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Függvények, logaritmus, trigonometria</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sík-, tér- és koordinátageometria</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Matematika - Középiskola / Technikum')">Érdeklődöm</a>
+                </article>
+
+                <article class="subject-card" data-category="matematika">
+                    <div>
+                        <span class="card-tag">Matematika · Vizsgafelkészítés</span>
+                        <h3>Közép- és emelt szintű érettségi</h3>
+                        <p>Rendszerezett ismétlés, típusfeladatok begyakorlása és szóbeli tételek átbeszélése az emelt szinthez is.</p>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sorozatok, kombinatorika, valószínűségszámítás</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Korábbi érettségi feladatsorok elemzése</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Pótvizsga és osztályozó vizsga</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Matematika - Érettségi / Pótvizsga')">Érdeklődöm</a>
+                </article>
+
+                <article class="subject-card" data-category="matematika">
+                    <div>
+                        <span class="card-tag">Matematika · Egyetemi alapozás</span>
+                        <h3>Egyetemi analízis és lineáris algebra</h3>
+                        <p>Biztos matematikai alapozás mérnök, informatikus és gazdasági szakos elsőéves hallgatóknak.</p>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Határérték, deriválás, függvényvizsgálat, integrálás</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mátrixok, determinánsok, lineáris egyenletrendszerek</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>ZH és vizsga előtti célzott áttekintés</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Matematika - Egyetemi alapozó')">Érdeklődöm</a>
+                </article>
+
+                <article class="subject-card card-elec" data-category="elektronika">
+                    <div>
+                        <span class="card-tag tag-accent">Elektronikai technikus · Szakmai vizsga</span>
+                        <h3>Elektronikai technikusi vizsgafelkészítés</h3>
+                        <p>Célzott elméleti és számolási felkészülés a technikusi szakmai vizsgára, logikus matematikai alapokkal.</p>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Alapáramkörök, Ohm- és Kirchhoff-törvények</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Váltakozó áramú hálózatok, félvezetők, diódák</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Analóg/digitális elektronika és méréstechnika</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Elektronikai technikusi vizsgafelkészítés')">Érdeklődöm</a>
+                </article>
+
+                <article class="subject-card card-info-subtle" data-category="informatika">
+                    <div>
+                        <span class="card-tag tag-accent">Kiegészítő témakör · Alapok</span>
+                        <h3>Algoritmikus gondolkodás és C alapok</h3>
+                        <p>Kezdő lépések a strukturált programozásban és a matematikai logika kódba ültetésében.</p>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Algoritmusok tervezése, elágazások, ciklusok</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>C programozási alapok (változók, tömbök, függvények)</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Folyamatosan bővülő tanári portfólió részeként</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Kiegészítő - Algoritmikus gondolkodás / C alapok')">Érdeklődöm</a>
+                </article>
+
+                <!-- =================================================================
+                     BŐVÍTÉSI SABLON JÖVŐBELI INFORMATIKA TANTÁRGYAKHOZ
+                     Másold ki, vedd ki a kommentből, és írd át a címet / pontokat!
+                ================================================================== -->
+                <!--
+                <article class="subject-card card-info-subtle" data-category="informatika">
+                    <div>
+                        <span class="card-tag tag-accent">Informatika · Új tantárgy</span>
+                        <h3>Digitális kultúra / Python / SQL</h3>
+                        <p>Rövid leírás a tantárgyról és a felkészítés céljáról.</p>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Első fő témakör</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Második fő témakör</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Informatika - Új tantárgy')">Érdeklődöm</a>
+                </article>
+                -->
+            </div>
+
+            <div class="info-roadmap-banner">
+                <div class="info-roadmap-text">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#078CCB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>
+                        Kiegészítő és jövőbeli témakörök
+                    </h4>
+                    <p>
+                        Fő fókuszom a <strong>matematika</strong> és az <strong>elektronikai technikusi vizsgafelkészítés</strong>. Az informatika tanári tanulmányaimmal párhuzamosan most az <strong>algoritmikus gondolkodás és a C alapok</strong> érhetők el, később pedig a digitális kultúra érettségi, SQL és Python témakörök is bekerülnek.
+                    </p>
+                </div>
+                <a href="#kapcsolat" class="btn btn-outline btn-sm" onclick="selectSubject('Kiegészítő - Algoritmikus gondolkodás / C alapok')">Kérdés az alapokról</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+                <!-- 3 szakterület-választó fül (a logóból kiemelt ikonokkal) -->
+                <div class="quiz-tabs" role="tablist" aria-label="Kvíz szakterületek">
+                    <button type="button" class="quiz-tab-btn active" role="tab" aria-selected="true" data-tab="math" onclick="switchQuizTab('math')">
+                        <!-- Logóból kiemelt π szimbólum -->
+                        <svg width="19" height="16" viewBox="0 0 110 95" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path class="logo-part-navy" d="M6 34 C18 10, 44 6, 76 7 L106 7 C100 18, 91 21, 79 21 L72 62 C70 74, 77 79, 89 70 L86 83 C68 95, 51 87, 54 64 L61 21 L42 21 L32 69 C29 82, 16 90, 6 83 C13 74, 17 64, 20 49 L25 21 C16 21, 10 26, 6 34 Z" fill="#09264D"/>
+                        </svg>
+                        <span>Matematika</span>
+                        <span class="tab-score-pill" id="pill-math">0/3</span>
+                    </button>
+
+                    <button type="button" class="quiz-tab-btn" role="tab" aria-selected="false" data-tab="elec" onclick="switchQuizTab('elec')">
+                        <!-- Logóból kiemelt átlós világoskék áramköri sáv -->
+                        <svg width="21" height="16" viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <polygon class="logo-part-circuit-bg" points="2,38 38,2 68,2 20,50" fill="#078CCB"/>
+                            <path class="logo-part-circuit-line" d="M16 35 L29 22 L40 22 L49 13" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle class="logo-part-circuit-node" cx="16" cy="35" r="4.6" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                            <circle class="logo-part-circuit-node" cx="49" cy="13" r="4.6" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                        </svg>
+                        <span>Elektronika</span>
+                        <span class="tab-score-pill" id="pill-elec">0/3</span>
+                    </button>
+
+                    <button type="button" class="quiz-tab-btn" role="tab" aria-selected="false" data-tab="info" onclick="switchQuizTab('info')">
+                        <!-- Logóból kiemelt < > kódjelek -->
+                        <svg width="19" height="15" viewBox="0 0 48 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path class="logo-part-navy" d="M17 5 L6 14 L17 23" fill="none" stroke="#09264D" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path class="logo-part-navy" d="M31 5 L42 14 L31 23" fill="none" stroke="#09264D" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Informatika</span>
+                        <span class="tab-score-pill" id="pill-info">0/3</span>
+                    </button>
+                </div>
+
+                <!-- (a) MATEMATIKA KVÍZ -->
+                <div class="quiz-panel active" id="panel-math" role="tabpanel">
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">1. Hány különböző valós megoldása van az <code>x² − 4x + 4 = 0</code> egyenletnek?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="math-q1" value="0"> Nincs valós megoldása</label>
+                            <label class="quiz-option"><input type="radio" name="math-q1" value="1"> Pontosan 1 megoldása (x = 2)</label>
+                            <label class="quiz-option"><input type="radio" name="math-q1" value="2"> 2 különböző valós megoldása</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-math-q1"></div>
+                    </div>
+
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">2. Hányféleképpen választhatunk ki 5 különböző könyv közül 2-t (a sorrend nem számít)?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="math-q2" value="10"> 10-féleképpen</label>
+                            <label class="quiz-option"><input type="radio" name="math-q2" value="20"> 20-féleképpen</label>
+                            <label class="quiz-option"><input type="radio" name="math-q2" value="25"> 25-féleképpen</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-math-q2"></div>
+                    </div>
+
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">3. Egy szabályos dobókockával dobunk. Mennyi a valószínűsége, hogy 4-nél nagyobb számot kapunk?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="math-q3" value="1/2"> 1/2 (50%)</label>
+                            <label class="quiz-option"><input type="radio" name="math-q3" value="1/3"> 1/3 (kb. 33,3%)</label>
+                            <label class="quiz-option"><input type="radio" name="math-q3" value="1/6"> 1/6 (kb. 16,7%)</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-math-q3"></div>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button type="button" class="btn btn-accent" onclick="evaluateDomainQuiz('math')">Matematika válaszok ellenőrzése</button>
+                        <button type="button" class="btn btn-outline" onclick="resetDomainQuiz('math')">Újraindítás</button>
+                    </div>
+                    <div class="quiz-summary" id="summary-math"></div>
+                </div>
+
+                <!-- (b) ELEKTRONIKA KVÍZ -->
+                <div class="quiz-panel" id="panel-elec" role="tabpanel">
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">1. Két 12 Ω-os ellenállást párhuzamosan kötünk egy 12 V-os egyenfeszültségre. Mekkora a főágban folyó áramerősség?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="elec-q1" value="1"> 1 A</label>
+                            <label class="quiz-option"><input type="radio" name="elec-q1" value="2"> 2 A</label>
+                            <label class="quiz-option"><input type="radio" name="elec-q1" value="4"> 4 A</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-elec-q1"></div>
+                    </div>
+
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">2. Egy 100 Ω-os és egy 200 Ω-os ellenállást sorba kötünk. Mekkora az eredő ellenállásuk?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="elec-q2" value="66"> Kb. 66,7 Ω</label>
+                            <label class="quiz-option"><input type="radio" name="elec-q2" value="150"> 150 Ω</label>
+                            <label class="quiz-option"><input type="radio" name="elec-q2" value="300"> 300 Ω</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-elec-q2"></div>
+                    </div>
+
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">3. Egy szilícium alapú dióda nyitóirányú küszöbfeszültsége közelítőleg mennyi?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="elec-q3" value="0.3"> 0,3 V</label>
+                            <label class="quiz-option"><input type="radio" name="elec-q3" value="0.7"> 0,7 V</label>
+                            <label class="quiz-option"><input type="radio" name="elec-q3" value="5.0"> 5,0 V</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-elec-q3"></div>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button type="button" class="btn btn-accent" onclick="evaluateDomainQuiz('elec')">Elektronika válaszok ellenőrzése</button>
+                        <button type="button" class="btn btn-outline" onclick="resetDomainQuiz('elec')">Újraindítás</button>
+                    </div>
+                    <div class="quiz-summary" id="summary-elec"></div>
+                </div>
+
+                <!-- (c) INFORMATIKA / PROGRAMOZÁS KVÍZ -->
+                <div class="quiz-panel" id="panel-info" role="tabpanel">
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">1. Mi lesz az <code>s</code> változó értéke a következő C ciklus után? <code>int s = 0; for(int i = 1; i &lt;= 4; i++) s += i;</code></div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="info-q1" value="6"> 6</label>
+                            <label class="quiz-option"><input type="radio" name="info-q1" value="10"> 10</label>
+                            <label class="quiz-option"><input type="radio" name="info-q1" value="15"> 15</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-info-q1"></div>
+                    </div>
+
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">2. Mennyi a kettes számrendszerbeli <code>1010₂</code> érték decimális (tízes) számrendszerben?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="info-q2" value="8"> 8</label>
+                            <label class="quiz-option"><input type="radio" name="info-q2" value="10"> 10</label>
+                            <label class="quiz-option"><input type="radio" name="info-q2" value="12"> 12</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-info-q2"></div>
+                    </div>
+
+                    <div class="quiz-question-block">
+                        <div class="quiz-q-title">3. Melyik programozási alapszerkezettel vizsgáljuk meg, hogy egy szám páros vagy páratlan?</div>
+                        <div class="quiz-options">
+                            <label class="quiz-option"><input type="radio" name="info-q3" value="szekvencia"> Szekvencia</label>
+                            <label class="quiz-option"><input type="radio" name="info-q3" value="elagazas"> Elágazás (if / else)</label>
+                            <label class="quiz-option"><input type="radio" name="info-q3" value="ciklus"> Végtelen ciklus</label>
+                        </div>
+                        <div class="quiz-feedback" id="fb-info-q3"></div>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button type="button" class="btn btn-accent" onclick="evaluateDomainQuiz('info')">Informatika válaszok ellenőrzése</button>
+                        <button type="button" class="btn btn-outline" onclick="resetDomainQuiz('info')">Újraindítás</button>
+                    </div>
+                    <div class="quiz-summary" id="summary-info"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ÓRATÍPUSOK ÉS TÁJÉKOZTATÓ DÍJAK
+    ====================================================================== -->
+    <section id="arak" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Rugalmas óratípusok</span>
+                <h2 class="section-title">Elsődlegesen online, Microsoft Teams-en</h2>
+                <p class="section-subtitle">
+                    Közös digitális táblával és képernyőmegosztással dolgozunk, az óra végén pedig megkapod a jegyzetet PDF formátumban.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div>
+                        <span class="card-tag">Alkalmi / Rugalmas</span>
+                        <h3>60 perces egyéni óra</h3>
+                        <div class="price-amount">6 000 Ft</div>
+                        <div class="price-unit">60 perc · Microsoft Teams</div>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Témazáró vagy ZH előtti gyors átismétlés</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Órai digitális jegyzet PDF-ben</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline" onclick="setGoal('60 perces egyéni óra')">Ezt választom</a>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="featured-ribbon">Legnépszerűbb</span>
+                    <div>
+                        <span class="card-tag tag-accent">Rendszeres felkészülés</span>
+                        <h3>5 alkalmas bérlet</h3>
+                        <div class="price-amount">27 500 Ft</div>
+                        <div class="price-unit">5 × 60 perc (5 500 Ft / óra)</div>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Folyamatos tanév közbeni vagy vizsgafelkészítés</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Személyre szabott gyakorló feladatsorok</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Fix heti idősáv biztosítása</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-accent" onclick="setGoal('5 alkalmas bérlet')">Ezt választom</a>
+                </div>
+
+                <div class="price-card">
+                    <div>
+                        <span class="card-tag">Mélyebb elmélyülés</span>
+                        <h3>90 perces intenzív óra</h3>
+                        <div class="price-amount">8 500 Ft</div>
+                        <div class="price-unit">90 perc · Érettségi, technikum, egyetem</div>
+                        <ul class="topic-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Komplex érettségi, szakmai vagy analízis feladatok</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Részletes elméleti és gyakorlati áttekintés</li>
+                        </ul>
+                    </div>
+                    <a href="#kapcsolat" class="btn btn-outline" onclick="setGoal('90 perces intenzív óra')">Ezt választom</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. KAPCSOLAT ÉS JELENTKEZÉSI ŰRLAP
+    ====================================================================== -->
+    <section id="kapcsolat" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Kapcsolatfelvétel</span>
+                <h2 class="section-title">Kérj időpontot vagy kérdezz bátran!</h2>
+                <p class="section-subtitle">
+                    Írj közvetlenül a megadott e-mail címre, vagy használd az alábbi gyors üzenetösszeállítót!
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div>
+                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-bottom: 16px;">
+                        Közvetlen elérhetőség
+                    </h3>
+
+                    <div class="contact-box">
+                        <div class="contact-box-left">
+                            <div class="contact-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">E-mail cím (Török Mihály)</span>
+                                <a href="mailto:torokmihaly@aol.com" class="contact-value">torokmihaly@aol.com</a>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="copyEmailAddress()">Másolás</button>
+                    </div>
+
+                    <div class="contact-box">
+                        <div class="contact-box-left">
+                            <div class="contact-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Elsődleges oktatási forma</span>
+                                <span class="contact-value">Online – Microsoft Teams (országosan)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background-color: var(--blue-soft); border: 1px solid var(--blue-border); border-radius: var(--radius-md); padding: 18px; margin-top: 18px;">
+                        <strong style="display: block; color: var(--navy); font-size: 0.94rem; margin-bottom: 5px;">
+                            Mire érdemes kitérni az első üzenetben?
+                        </strong>
+                        <p style="font-size: 0.87rem; color: var(--text-body);">
+                            Írd meg röviden, melyik évfolyamon tanulsz, mi a jelenlegi témakör vagy cél (pl. témazáró, érettségi, elektronikai technikusi vizsga, egyetemi ZH), és nagyjából mely napszakokban érsz rá.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <form id="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Név (Diák vagy Szülő) *</label>
+                                <input type="text" id="name" class="form-control" required placeholder="Pl. Kovács Anna">
+                            </div>
+                            <div class="form-group">
+                                <label for="reply-email">Válasz e-mail cím *</label>
+                                <input type="email" id="reply-email" class="form-control" required placeholder="pelda@email.hu">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subject">Témakör / Tantárgy *</label>
+                                <select id="subject" class="form-control" required>
+                                    <option value="Matematika - Középiskola / Technikum">Matematika (Középiskola / Technikum)</option>
+                                    <option value="Matematika - Érettségi / Pótvizsga">Matematika (Közép / Emelt érettségi, Pótvizsga)</option>
+                                    <option value="Matematika - Egyetemi alapozó">Matematika (Egyetemi analízis / lineáris algebra)</option>
+                                    <option value="Elektronikai technikusi vizsgafelkészítés">Elektronikai technikusi vizsgafelkészítés</option>
+                                    <option value="Kiegészítő - Algoritmikus gondolkodás / C alapok">Kiegészítő: Algoritmikus gondolkodás / C alapok</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="level">Évfolyam / Szint *</label>
+                                <select id="level" class="form-control" required>
+                                    <option value="9–10. évfolyam">9–10. évfolyam</option>
+                                    <option value="11–12. évfolyam">11–12. évfolyam (Érettségi előtt)</option>
+                                    <option value="Elektronikai technikum (szakmai vizsga)">Elektronikai technikum (szakmai vizsga)</option>
+                                    <option value="Egyetemi hallgató">Egyetemi hallgató (alapozó matematika)</option>
+                                    <option value="Egyéb / Újrakezdő">Egyéb / Újrakezdő</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="format">Preferált forma *</label>
+                                <select id="format" class="form-control" required>
+                                    <option value="Online – Microsoft Teams (ajánlott / elsődleges)" selected>Online – Microsoft Teams (elsődleges)</option>
+                                    <option value="Személyes oktatás (egyeztetés szerint)">Személyes oktatás (egyeztetés szerint)</option>
+                                    <option value="Mindkettő megfelel">Mindkettő megfelel</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="goal">Cél / Választott óratípus</label>
+                                <input type="text" id="goal" class="form-control" placeholder="Pl. 5 alkalmas bérlet, technikusi vizsga">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Rövid üzenet</label>
+                            <textarea id="message" class="form-control" rows="3" placeholder="Írd le röviden, miben segíthetek, és mikor lennének ideálisak az órák..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                            Előre kitöltött e-mail összeállítása
+                        </button>
+                    </form>
+
+                    <div class="mailto-result-box" id="mailto-result-box">
+                        <div class="mailto-result-title">Az üzeneted elkészült a torokmihaly@aol.com címre!</div>
+                        <p style="font-size: 0.84rem; color: var(--text-body);">
+                            Kattints a levelező megnyitása gombra, vagy másold ki a kész szöveget:
+                        </p>
+                        <textarea id="mailto-preview-text" class="mailto-preview-text" readonly></textarea>
+                        <div class="mailto-actions">
+                            <a id="direct-mailto-link" href="mailto:torokmihaly@aol.com" class="btn btn-accent btn-sm">Levelezőprogram megnyitása</a>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="copyPreparedMessage()">Üzenetszöveg másolása</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="copyEmailAddress()">E-mail cím másolása</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. LÁBLÉC (πM logó + kikommentezett logo.png + torokmihaly.hu)
+    ====================================================================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo-box">
+                    <!--
+                        SAJÁT KÉPFÁJL HASZNÁLATA A LÁBLÉCBEN:
+                        <img src="logo.jpg" alt="Török Mihály – πM logó" style="height:36px; width:auto; display:block;">
+                    -->
+                    <svg viewBox="0 0 210 130" width="54" height="34" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Török Mihály – πM logó">
+                        <path d="M10 49 C22 23, 50 18, 86 19 L146 19 C139 32, 128 36, 114 36 L98 36 L88 86 C86 98, 94 103, 108 93 C111 90, 114 86, 115 80 L115 44 L132 61 L132 95 C132 103, 126 108, 118 112 C96 123, 69 116, 72 87 L80 36 L55 36 L44 91 C41 106, 26 116, 14 108 C22 98, 27 86, 30 68 L36 36 C25 36, 17 42, 10 49 Z" fill="#09264D"/>
+                        <path d="M115 42 L149 77 L174 52 L174 103 C174 108, 168 112, 159 112 L159 83 L149 94 L115 59 Z" fill="#09264D"/>
+                        <polygon points="132,48 161,19 194,19 144,69" fill="#078CCB"/>
+                        <path d="M144 52 L158 38 L168 38 L178 28" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="144" cy="52" r="4.5" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                        <circle cx="178" cy="28" r="4.5" fill="#078CCB" stroke="#FFFFFF" stroke-width="2.6"/>
+                        <path d="M140 97 L130 105 L140 113" fill="none" stroke="#09264D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M156 97 L166 105 L156 113" fill="none" stroke="#09264D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <strong style="color: var(--white); display: block; font-size: 0.96rem;">Török Mihály · TOROKMIHALY.HU</strong>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 3px; flex-wrap: wrap;">
+                        <a href="mailto:torokmihaly@aol.com" style="color: #7ccbf0; font-size: 0.86rem; font-weight: 600;">torokmihaly@aol.com</a>
+                        <button type="button" onclick="copyEmailAddress()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: var(--white); padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; cursor: pointer;">Másolás</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <a href="#rolam">Rólam</a>
+                <a href="#tantargyak">Tantárgyak</a>
+                <a href="#kviz">Kvízek</a>
+                <a href="#arak">Óradíjak</a>
+                <a href="#kapcsolat">Kapcsolat</a>
+            </div>
+
+            <div style="font-size: 0.82rem;">
+                &copy; <span id="year"></span> torokmihaly.hu
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         9. NATÍV JAVASCRIPT INTERAKCIÓK
+    ====================================================================== -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobil menü
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('open');
+            });
+        }
+        function closeMobileMenu() {
+            if (mobileMenu) mobileMenu.classList.remove('open');
+        }
+
+        // Toast értesítés
+        let toastTimeout;
+        function showToast(htmlMessage) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.innerHTML = htmlMessage;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(function () {
+                toast.classList.remove('show');
+            }, 3400);
+        }
+
+        // Vágólapra másolás
+        function copyToClipboard(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('A másolás nem sikerült: <strong>' + text + '</strong>');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyEmailAddress() {
+            copyToClipboard('torokmihaly@aol.com', 'A <strong>torokmihaly@aol.com</strong> cím a vágólapra másolva!');
+        }
+
+        function copyPreparedMessage() {
+            const previewArea = document.getElementById('mailto-preview-text');
+            if (previewArea && previewArea.value) {
+                copyToClipboard(previewArea.value, 'Az összeállított üzenetszöveg a vágólapra másolva!');
+            }
+        }
+
+        // Tantárgyszűrő
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const subjectCards = document.querySelectorAll('.subject-card');
+        filterButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                filterButtons.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                const selected = btn.getAttribute('data-filter');
+                subjectCards.forEach(function (card) {
+                    const category = card.getAttribute('data-category');
+                    card.classList.toggle('hidden', selected !== 'all' && category !== selected);
+                });
+            });
+        });
+
+        function selectSubject(subjectValue) {
+            const selectEl = document.getElementById('subject');
+            if (selectEl) selectEl.value = subjectValue;
+        }
+
+        function setGoal(goalValue) {
+            const goalEl = document.getElementById('goal');
+            if (goalEl) goalEl.value = goalValue;
+        }
+
+        // =====================================================================
+        // SZAKTERÜLET SZERINT SZÉTVÁLASZTOTT KVÍZ LOGIKA
+        // =====================================================================
+        const quizData = {
+            math: {
+                label: 'Matematika',
+                questions: [
+                    {
+                        name: 'math-q1',
+                        correct: '1',
+                        ok: 'Helyes! Az x² − 4x + 4 = (x − 2)² alakba írható, így pontosan egy (kettős) valós gyöke van: x = 2.',
+                        err: 'Nem egészen. Alakítsd teljes négyzetté: (x − 2)² = 0, amiből egyetlen megoldás adódik: x = 2.'
+                    },
+                    {
+                        name: 'math-q2',
+                        correct: '10',
+                        ok: 'Helyes! Mivel a sorrend nem számít, kombinációt számolunk: (5 × 4) / 2 = 10.',
+                        err: 'Nem egészen. Ha a sorrend nem számít, (5 × 4) / 2 = 10-féleképpen választhatunk.'
+                    },
+                    {
+                        name: 'math-q3',
+                        correct: '1/3',
+                        ok: 'Helyes! A 4-nél nagyobb számok az 5 és a 6 (2 kedvező eset a 6-ból), tehát 2/6 = 1/3.',
+                        err: 'Nem egészen. Csak az 5 és a 6 nagyobb 4-nél, így P = 2/6 = 1/3.'
+                    }
+                ]
+            },
+            elec: {
+                label: 'Elektronika',
+                questions: [
+                    {
+                        name: 'elec-q1',
+                        correct: '2',
+                        ok: 'Helyes! Két 12 Ω-os ellenállás párhuzamos eredője 6 Ω, így I = U / R = 12 V / 6 Ω = 2 A.',
+                        err: 'Nem egészen. A párhuzamos eredő ellenállás 6 Ω, ezért Ohm-törvénnyel I = 12 V / 6 Ω = 2 A.'
+                    },
+                    {
+                        name: 'elec-q2',
+                        correct: '300',
+                        ok: 'Helyes! Soros kapcsolásnál az ellenállások összeadódnak: R_e = 100 Ω + 200 Ω = 300 Ω.',
+                        err: 'Nem egészen. Soros kapcsolásnál összeadjuk az értékeket: 100 + 200 = 300 Ω.'
+                    },
+                    {
+                        name: 'elec-q3',
+                        correct: '0.7',
+                        ok: 'Helyes! Egy szilícium dióda nyitóirányú küszöbfeszültsége közelítőleg 0,7 V (germániumnál ~0,3 V).',
+                        err: 'Nem egészen. A szilícium alapú diódáknál ez kb. 0,7 V.'
+                    }
+                ]
+            },
+            info: {
+                label: 'Informatika',
+                questions: [
+                    {
+                        name: 'info-q1',
+                        correct: '10',
+                        ok: 'Helyes! A ciklus összeadja az első 4 pozitív egész számot: 1 + 2 + 3 + 4 = 10.',
+                        err: 'Nem egészen. Az i értéke 1-től 4-ig fut, így s = 0 + 1 + 2 + 3 + 4 = 10.'
+                    },
+                    {
+                        name: 'info-q2',
+                        correct: '10',
+                        ok: 'Helyes! 1·2³ + 0·2² + 1·2¹ + 0·2⁰ = 8 + 0 + 2 + 0 = 10.',
+                        err: 'Nem egészen. Helyiértékkel számolva: 8 + 2 = 10.'
+                    },
+                    {
+                        name: 'info-q3',
+                        correct: 'elagazas',
+                        ok: 'Helyes! A maradékos osztás eredménye alapján elágazással (if / else) döntjük el, hogy páros-e a szám.',
+                        err: 'Nem egészen. Feltétel vizsgálatához elágazást (if / else) használunk.'
+                    }
+                ]
+            }
+        };
+
+        function switchQuizTab(domainKey) {
+            document.querySelectorAll('.quiz-tab-btn').forEach(function (btn) {
+                const isActive = btn.getAttribute('data-tab') === domainKey;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            document.querySelectorAll('.quiz-panel').forEach(function (panel) {
+                panel.classList.toggle('active', panel.id === 'panel-' + domainKey);
+            });
+        }
+
+        function evaluateDomainQuiz(domainKey) {
+            const config = quizData[domainKey];
+            if (!config) return;
+
+            let score = 0;
+            let answered = 0;
+
+            config.questions.forEach(function (q) {
+                const selected = document.querySelector('input[name="' + q.name + '"]:checked');
+                const fbEl = document.getElementById('fb-' + q.name);
+                if (!fbEl) return;
+
+                if (!selected) {
+                    fbEl.className = 'quiz-feedback incorrect';
+                    fbEl.textContent = 'Kérlek, válassz egy lehetőséget ennél a kérdésnél!';
+                    return;
+                }
+
+                answered++;
+                if (selected.value === q.correct) {
+                    score++;
+                    fbEl.className = 'quiz-feedback correct';
+                    fbEl.textContent = q.ok;
+                } else {
+                    fbEl.className = 'quiz-feedback incorrect';
+                    fbEl.textContent = q.err;
+                }
+            });
+
+            const pill = document.getElementById('pill-' + domainKey);
+            if (pill) {
+                pill.textContent = score + '/' + config.questions.length;
+            }
+
+            const summary = document.getElementById('summary-' + domainKey);
+            if (summary && answered > 0) {
+                summary.style.display = 'block';
+                summary.textContent = config.label + ' eredményed: ' + score + ' / ' + config.questions.length + ' helyes válasz.';
+            }
+        }
+
+        function resetDomainQuiz(domainKey) {
+            const config = quizData[domainKey];
+            if (!config) return;
+
+            config.questions.forEach(function (q) {
+                document.querySelectorAll('input[name="' + q.name + '"]').forEach(function (r) {
+                    r.checked = false;
+                });
+                const fbEl = document.getElementById('fb-' + q.name);
+                if (fbEl) {
+                    fbEl.className = 'quiz-feedback';
+                    fbEl.textContent = '';
+                }
+            });
+
+            const pill = document.getElementById('pill-' + domainKey);
+            if (pill) {
+                pill.textContent = '0/' + config.questions.length;
+            }
+
+            const summary = document.getElementById('summary-' + domainKey);
+            if (summary) {
+                summary.style.display = 'none';
+                summary.textContent = '';
+            }
+        }
+
+        // Jelentkezési űrlap (mailto: + másolható sablon)
+        const bookingForm = document.getElementById('booking-form');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value.trim();
+                const replyEmail = document.getElementById('reply-email').value.trim();
+                const subject = document.getElementById('subject').value;
+                const level = document.getElementById('level').value;
+                const format = document.getElementById('format').value;
+                const goal = document.getElementById('goal').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                const mailSubject = 'Korrepetálás jelentkezés – ' + subject + ' (' + name + ')';
+                const bodyLines = [
+                    'Kedves Mihály!',
+                    '',
+                    'Szeretnék érdeklődni / jelentkezni korrepetálás kapcsán az alábbi adatokkal:',
+                    '',
+                    '• Név: ' + name,
+                    '• Válasz e-mail cím: ' + replyEmail,
+                    '• Témakör / Tantárgy: ' + subject,
+                    '• Évfolyam / Szint: ' + level,
+                    '• Preferált forma: ' + format
+                ];
+                if (goal) bodyLines.push('• Cél / Óratípus: ' + goal);
+                bodyLines.push('', 'Üzenet:', message ? message : '(Nincs külön megjegyzés)');
+
+                const fullBodyText = bodyLines.join('\n');
+                const mailtoUrl = 'mailto:torokmihaly@aol.com?subject=' +
+                    encodeURIComponent(mailSubject) +
+                    '&body=' + encodeURIComponent(fullBodyText);
+
+                document.getElementById('mailto-preview-text').value =
+                    'Címzett: torokmihaly@aol.com\nTárgy: ' + mailSubject + '\n\n' + fullBodyText;
+                document.getElementById('direct-mailto-link').href = mailtoUrl;
+                document.getElementById('mailto-result-box').classList.add('visible');
+
+                showToast('Az üzenet összeállítva a <strong>torokmihaly@aol.com</strong> címre!');
+
+                try {
+                    window.location.href = mailtoUrl;
+                } catch (err) {}
+            });
+        }
+    </script>
+</body>
+</html>
